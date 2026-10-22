@@ -151,8 +151,13 @@ export class RainfallClient {
         if (error instanceof Error && error.name === 'AbortError') {
           lastError = new TimeoutError(timeout);
         } else if (error instanceof TypeError) {
-          // Network error
-          lastError = new NetworkError(error.message);
+          // Network error — fetch() throws a bare TypeError whose `cause`
+          // carries the real detail (TLS cert failure, DNS, refused, …)
+          const cause = (error as Error & { cause?: unknown }).cause;
+          lastError = new NetworkError(
+            cause instanceof Error ? `${error.message}: ${cause.message}` : error.message,
+            { cause: cause instanceof Error ? cause.message : String(cause) }
+          );
         } else {
           lastError = error instanceof Error ? error : new Error(String(error));
         }

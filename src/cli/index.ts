@@ -7,6 +7,7 @@ import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { Rainfall } from '../sdk.js';
+import { AuthenticationError, NetworkError, RateLimitError, TimeoutError, ServerError } from '../errors.js';
 import { loadConfig, saveConfig, getConfigDir } from './config.js';
 import { spawn } from 'child_process';
 import { createEdgeNodeSecurity, type KeyPair } from '../security/edge-node.js';
@@ -180,7 +181,20 @@ async function authLogin(args: string[]): Promise<void> {
     console.log(`  Plan: ${me.billingStatus || me.plan || 'N/A'}`);
     console.log(`  Usage: ${me.usage?.callsThisMonth?.toLocaleString() || 0} / ${me.usage?.callsLimit?.toLocaleString() || 'Unlimited'} calls this month`);
   } catch (error) {
-    console.error('Error: Invalid API key');
+    if (error instanceof NetworkError) {
+      console.error(`Error: Could not reach the Rainfall API — ${error.message}`);
+      console.error('This is a network/TLS failure, not an authentication failure. Your API key may be valid; check connectivity and the server certificate.');
+    } else if (error instanceof AuthenticationError) {
+      console.error('Error: Invalid API key');
+    } else if (error instanceof RateLimitError) {
+      console.error(`Error: Rate limited — retry after ${error.retryAfter}s`);
+    } else if (error instanceof TimeoutError) {
+      console.error('Error: Request timed out — the API may be unreachable');
+    } else if (error instanceof ServerError) {
+      console.error(`Error: Rainfall API server error (${error.statusCode}) — try again later`);
+    } else {
+      console.error(`Error: ${error instanceof Error ? error.message : String(error)}`);
+    }
     process.exit(1);
   }
 }
@@ -213,7 +227,20 @@ async function authStatus(): Promise<void> {
     console.log(`Plan: ${me.billingStatus || me.plan || 'N/A'}`);
     console.log(`Usage: ${me.usage?.callsThisMonth?.toLocaleString() || 0} / ${me.usage?.callsLimit?.toLocaleString() || 'Unlimited'} calls this month`);
   } catch (error) {
-    console.log('Authentication expired or invalid');
+    if (error instanceof NetworkError) {
+      console.log(`Could not reach the Rainfall API — ${error.message}`);
+      console.log('This is a network/TLS failure, not an authentication problem. Your API key may still be valid.');
+    } else if (error instanceof AuthenticationError) {
+      console.log('Authentication expired or invalid');
+    } else if (error instanceof RateLimitError) {
+      console.log(`Rate limited — retry after ${error.retryAfter}s`);
+    } else if (error instanceof TimeoutError) {
+      console.log('Request timed out — the API may be unreachable');
+    } else if (error instanceof ServerError) {
+      console.log(`Rainfall API server error (${error.statusCode}) — try again later`);
+    } else {
+      console.log(`Authentication check failed: ${error instanceof Error ? error.message : String(error)}`);
+    }
     if (config.baseUrl && config.baseUrl !== defaultBaseUrl) {
       console.log(`Note: Using custom URL ${config.baseUrl} - is it running?`);
     }
