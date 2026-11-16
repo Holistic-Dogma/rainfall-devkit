@@ -16,19 +16,19 @@ export class IntegrationsNamespace {
   get github(): Integrations.GitHub {
     return {
       issues: {
-        create: (params) => this.client.executeTool('github-create-issue', params),
-        list: (params) => this.client.executeTool('github-list-issues', params),
-        get: (params) => this.client.executeTool('github-get-issue', params),
-        update: (params) => this.client.executeTool('github-update-issue', params),
-        addComment: (params) => this.client.executeTool('github-add-issue-comment', params),
+        create: (params) => this.client.executeTool('github-issues-create', params),
+        list: (params) => this.client.executeTool('github-issues-list', params),
+        get: (params) => this.client.executeTool('github-issues-get', params),
+        update: (params) => this.client.executeTool('github-issues-update', params),
+        addComment: (params) => this.client.executeTool('github-issues-createComment', params),
       },
       repos: {
-        get: (params) => this.client.executeTool('github-get-repository', params),
-        listBranches: (params) => this.client.executeTool('github-list-branches', params),
+        get: (params) => this.client.executeTool('github-repos-get', params),
+        listBranches: (params) => this.client.executeTool('github-repos-listBranches', params),
       },
       pullRequests: {
-        list: (params) => this.client.executeTool('github-list-pull-requests', params),
-        get: (params) => this.client.executeTool('github-get-pull-request', params),
+        list: (params) => this.client.executeTool('github-pulls-list', params),
+        get: (params) => this.client.executeTool('github-pulls-get', params),
       },
     };
   }
@@ -45,8 +45,8 @@ export class IntegrationsNamespace {
         retrieve: (params) => this.client.executeTool('notion-databases-retrieve', params),
       },
       blocks: {
-        appendChildren: (params) => this.client.executeTool('notion-blocks-append-children', params),
-        retrieveChildren: (params) => this.client.executeTool('notion-blocks-retrieve-children', params),
+        appendChildren: (params) => this.client.executeTool('notion-blocks-appendChildren', params),
+        retrieveChildren: (params) => this.client.executeTool('notion-blocks-retrieveChildren', params),
       },
     };
   }
