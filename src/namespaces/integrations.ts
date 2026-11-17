@@ -69,8 +69,8 @@ export class IntegrationsNamespace {
   get slack(): Integrations.Slack {
     return {
       messages: {
-        send: (params) => this.client.executeTool('slack-core-postMessage', params),
-        list: (params) => this.client.executeTool('slack-core-listMessages', params),
+        send: (params) => this.client.executeTool('slack-postMessage', params),
+        list: (params) => this.client.executeTool('slack-listMessages', params),
       },
       channels: {
         list: () => this.client.executeTool('slack-core-listChannels', {}),
@@ -79,7 +79,7 @@ export class IntegrationsNamespace {
         list: () => this.client.executeTool('slack-core-listUsers', {}),
       },
       reactions: {
-        add: (params) => this.client.executeTool('slack-core-addReaction', params),
+        add: (params) => this.client.executeTool('slack-addReaction', params),
       },
     };
   }
@@ -90,8 +90,8 @@ export class IntegrationsNamespace {
         get: (params) => this.client.executeTool('figma-files-getFile', { fileKey: params.fileKey }),
         getNodes: (params) => this.client.executeTool('figma-files-getFileNodes', { fileKey: params.fileKey, nodeIds: params.nodeIds }),
         getImages: (params) => this.client.executeTool('figma-files-getFileImage', { fileKey: params.fileKey, nodeIds: params.nodeIds, format: params.format }),
-        getComments: (params) => this.client.executeTool('figma-comments-getFileComments', { fileKey: params.fileKey }),
-        postComment: (params) => this.client.executeTool('figma-comments-postComment', { fileKey: params.fileKey, message: params.message, nodeId: params.nodeId }),
+        getComments: (params) => this.client.executeTool('figma-files-getFileComments', { fileKey: params.fileKey }),
+        postComment: (params) => this.client.executeTool('figma-files-postComment', { fileKey: params.fileKey, message: params.message, nodeId: params.nodeId }),
       },
       projects: {
         list: (params) => this.client.executeTool('figma-projects-getTeamProjects', { teamId: params.teamId }),
