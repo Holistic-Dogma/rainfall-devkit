@@ -111,11 +111,11 @@ Examples:
   rainfall agent switch calliope
   rainfall agent show regina
   rainfall tools list
-  rainfall tools describe github-create-issue
+  rainfall tools describe github-issues-create
   rainfall run exa-web-search -p '{"query": "AI news"}'
   rainfall run exa-web-search --query "AI news"
   rainfall run finviz-quotes --tickers AAPL,GOOGL,MSFT
-  rainfall run github-create-issue --owner facebook --repo react --title "Bug"
+  rainfall run github-issues-create --owner facebook --repo react --title "Bug"
   rainfall run article-summarize -f ./article.json
   rainfall daemon start
   echo '{"query": "hello"}' | rainfall run exa-web-search
@@ -136,7 +136,7 @@ function getRainfall(): Rainfall {
 
 /**
  * Fetch all node IDs from the node-list endpoint
- * This returns all executable tool IDs (including sub-tools like github-create-issue)
+ * This returns all executable tool IDs (including sub-tools like github-issues-create)
  */
 async function fetchAllNodeIds(rainfall: Rainfall): Promise<string[]> {
   try {
@@ -489,7 +489,7 @@ function calculateSimilarity(toolId: string, candidateId: string, description = 
   const lowerToolId = toolId.toLowerCase();
   const lowerCandidate = candidateId.toLowerCase();
   
-  // Extract prefix if tool ID has dashes (e.g., "github-create-issue" -> "github")
+  // Extract prefix if tool ID has dashes (e.g., "github-issues-create" -> "github")
   const prefix = lowerToolId.split('-')[0];
   const hasPrefix = lowerToolId.includes('-');
   
@@ -675,8 +675,8 @@ Examples:
   rainfall run exa-web-search -p '{"query": "AI news"}'
   rainfall run exa-web-search --query "AI news"
   rainfall run finviz-quotes --tickers AAPL,GOOGL,MSFT
-  rainfall run github-create-issue --owner facebook --repo react --title "Bug"
-  rainfall run github-create-issue -f ./issue.json
+  rainfall run github-issues-create --owner facebook --repo react --title "Bug"
+  rainfall run github-issues-create -f ./issue.json
   rainfall run exa-web-search --query "latest AI" --target-edge <edge-id>
   echo '{"query": "hello"}' | rainfall run exa-web-search
 `);
@@ -1310,7 +1310,7 @@ async function edgeRegister(args: string[]): Promise<void> {
     console.error('\nExamples:');
     console.error('  rainfall edge register exa-web-search');
     console.error('  rainfall edge register exa-web-search --public-key "base64key..."');
-    console.error('  rainfall edge register --list "exa-web-search,github-create-issue"');
+    console.error('  rainfall edge register --list "exa-web-search,github-issues-create"');
     process.exit(1);
   }
 
