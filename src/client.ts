@@ -1,3 +1,4 @@
+/// <reference path="./version.ts" />
 /**
  * Core HTTP client for Rainfall SDK
  */
@@ -98,7 +99,7 @@ export class RainfallClient {
             'x-api-key': this.apiKey,
             'Content-Type': 'application/json',
             'Accept': 'application/json',
-            'X-Rainfall-SDK-Version': '0.1.0',
+            'X-Rainfall-SDK-Version': __RAINFALL_SDK_VERSION__,
             ...options.headers,
           },
           body: options.body ? JSON.stringify(options.body) : undefined,

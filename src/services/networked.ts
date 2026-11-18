@@ -1,3 +1,4 @@
+/// <reference path="../version.ts" />
 /**
  * Rainfall Networked Executor - Distributed job execution via Rainfall API
  * 
@@ -153,7 +154,7 @@ export class RainfallNetworkedExecutor {
         capabilities,
         wsPort: this.options.wsPort,
         httpPort: this.options.httpPort,
-        version: '0.1.0',
+        version: __RAINFALL_SDK_VERSION__,
       });
 
       this.edgeNodeId = result.edgeNodeId;

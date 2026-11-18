@@ -1,3 +1,4 @@
+/// <reference path="../version.ts" />
 /**
  * MCP Proxy Hub - Manages external MCP clients (Chrome DevTools, etc.)
  * 
@@ -151,7 +152,7 @@ export class MCPProxyHub {
       const client = new Client(
         {
           name: `rainfall-daemon-${name}`,
-          version: '0.2.0',
+          version: __RAINFALL_SDK_VERSION__,
         },
         {
           capabilities: {},

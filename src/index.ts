@@ -1,3 +1,4 @@
+/// <reference path="./version.ts" />
 /**
  * Rainfall SDK - Official SDK for Rainfall API
  * 
@@ -73,8 +74,8 @@ export type {
   Charts,
 } from './types.js';
 
-// Version
-export const VERSION = '0.1.0';
+// Version — derived from package.json at build time. See src/version.ts.
+export { SDK_VERSION as VERSION } from './version.js';
 
 // Daemon service exports (for programmatic use)
 export {
