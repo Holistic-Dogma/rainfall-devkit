@@ -16,19 +16,19 @@ export class IntegrationsNamespace {
   get github(): Integrations.GitHub {
     return {
       issues: {
-        create: (params) => this.client.executeTool('github-create-issue', params),
-        list: (params) => this.client.executeTool('github-list-issues', params),
-        get: (params) => this.client.executeTool('github-get-issue', params),
-        update: (params) => this.client.executeTool('github-update-issue', params),
-        addComment: (params) => this.client.executeTool('github-add-issue-comment', params),
+        create: (params) => this.client.executeTool('github-issues-create', params),
+        list: (params) => this.client.executeTool('github-issues-list', params),
+        get: (params) => this.client.executeTool('github-issues-get', params),
+        update: (params) => this.client.executeTool('github-issues-update', params),
+        addComment: (params) => this.client.executeTool('github-issues-createComment', params),
       },
       repos: {
-        get: (params) => this.client.executeTool('github-get-repository', params),
-        listBranches: (params) => this.client.executeTool('github-list-branches', params),
+        get: (params) => this.client.executeTool('github-repos-get', params),
+        listBranches: (params) => this.client.executeTool('github-repos-listBranches', params),
       },
       pullRequests: {
-        list: (params) => this.client.executeTool('github-list-pull-requests', params),
-        get: (params) => this.client.executeTool('github-get-pull-request', params),
+        list: (params) => this.client.executeTool('github-pulls-list', params),
+        get: (params) => this.client.executeTool('github-pulls-get', params),
       },
     };
   }
@@ -45,8 +45,8 @@ export class IntegrationsNamespace {
         retrieve: (params) => this.client.executeTool('notion-databases-retrieve', params),
       },
       blocks: {
-        appendChildren: (params) => this.client.executeTool('notion-blocks-append-children', params),
-        retrieveChildren: (params) => this.client.executeTool('notion-blocks-retrieve-children', params),
+        appendChildren: (params) => this.client.executeTool('notion-blocks-appendChildren', params),
+        retrieveChildren: (params) => this.client.executeTool('notion-blocks-retrieveChildren', params),
       },
     };
   }
@@ -69,8 +69,8 @@ export class IntegrationsNamespace {
   get slack(): Integrations.Slack {
     return {
       messages: {
-        send: (params) => this.client.executeTool('slack-core-postMessage', params),
-        list: (params) => this.client.executeTool('slack-core-listMessages', params),
+        send: (params) => this.client.executeTool('slack-postMessage', params),
+        list: (params) => this.client.executeTool('slack-listMessages', params),
       },
       channels: {
         list: () => this.client.executeTool('slack-core-listChannels', {}),
@@ -79,7 +79,7 @@ export class IntegrationsNamespace {
         list: () => this.client.executeTool('slack-core-listUsers', {}),
       },
       reactions: {
-        add: (params) => this.client.executeTool('slack-core-addReaction', params),
+        add: (params) => this.client.executeTool('slack-addReaction', params),
       },
     };
   }
@@ -90,8 +90,8 @@ export class IntegrationsNamespace {
         get: (params) => this.client.executeTool('figma-files-getFile', { fileKey: params.fileKey }),
         getNodes: (params) => this.client.executeTool('figma-files-getFileNodes', { fileKey: params.fileKey, nodeIds: params.nodeIds }),
         getImages: (params) => this.client.executeTool('figma-files-getFileImage', { fileKey: params.fileKey, nodeIds: params.nodeIds, format: params.format }),
-        getComments: (params) => this.client.executeTool('figma-comments-getFileComments', { fileKey: params.fileKey }),
-        postComment: (params) => this.client.executeTool('figma-comments-postComment', { fileKey: params.fileKey, message: params.message, nodeId: params.nodeId }),
+        getComments: (params) => this.client.executeTool('figma-files-getFileComments', { fileKey: params.fileKey }),
+        postComment: (params) => this.client.executeTool('figma-files-postComment', { fileKey: params.fileKey, message: params.message, nodeId: params.nodeId }),
       },
       projects: {
         list: (params) => this.client.executeTool('figma-projects-getTeamProjects', { teamId: params.teamId }),

@@ -1,3 +1,4 @@
+/// <reference path="../version.ts" />
 /**
  * Rainfall Daemon - Local websocket server + OpenAI-compatible proxy
  * 
@@ -692,7 +693,7 @@ export class RainfallDaemon {
             },
             serverInfo: {
               name: 'rainfall-daemon',
-              version: '0.1.0',
+              version: __RAINFALL_SDK_VERSION__,
             },
           },
         };
@@ -874,7 +875,7 @@ export class RainfallDaemon {
       res.json({
         status: 'ok',
         daemon: 'rainfall',
-        version: '0.2.0',
+        version: __RAINFALL_SDK_VERSION__,
         timestamp: new Date().toISOString(),
         ports: {
           websocket: this.port,
@@ -1128,7 +1129,7 @@ export class RainfallDaemon {
       res.json({
         status: 'ok',
         daemon: 'rainfall',
-        version: '0.2.0',
+        version: __RAINFALL_SDK_VERSION__,
         tools_loaded: this.tools.length,
         local_functions: Array.from(this.localFunctions.keys()),
         mcp_clients: mcpStats?.totalClients || 0,
@@ -2076,7 +2077,7 @@ export class RainfallDaemon {
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${apiKey}`,
-        'User-Agent': 'Rainfall-DevKit/1.0',
+        'User-Agent': "Rainfall-DevKit/" + __RAINFALL_SDK_VERSION__,
       },
       body: JSON.stringify({
         model,
@@ -2115,7 +2116,7 @@ export class RainfallDaemon {
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${apiKey}`,
-        'User-Agent': 'Rainfall-DevKit/1.0',
+        'User-Agent': "Rainfall-DevKit/" + __RAINFALL_SDK_VERSION__,
       },
       body: JSON.stringify({
         model,

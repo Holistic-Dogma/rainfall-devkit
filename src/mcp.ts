@@ -1,3 +1,4 @@
+/// <reference path="./version.ts" />
 /**
  * MCP (Model Context Protocol) server export for Rainfall SDK
  * 
@@ -65,7 +66,7 @@ export interface MCPTool {
 export function createRainfallMCPServer(config: MCPServerConfig) {
   const rainfall = new Rainfall(config);
   const serverName = config.name || 'rainfall-mcp-server';
-  const serverVersion = config.version || '0.1.0';
+  const serverVersion = config.version || __RAINFALL_SDK_VERSION__;
 
   let toolCache: MCPTool[] | null = null;
 

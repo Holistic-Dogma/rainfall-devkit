@@ -10,7 +10,7 @@ export function createWeb(client: RainfallClient): Web.WebClient {
   return {
     search: {
       exa: (params) => client.executeTool('exa-web-search', params),
-      perplexity: (params) => client.executeTool('perplexity-search', params),
+      perplexity: (params) => client.executeTool('perplexity', params),
     },
     fetch: (params) => client.executeTool('web-fetch', params),
     htmlToMarkdown: (params) => client.executeTool('html-to-markdown-converter', params),
